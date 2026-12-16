@@ -19,7 +19,7 @@
   .deploy{position:absolute;top:0;right:0;text-align:right;font-size:11px;line-height:1.55;
           color:var(--muted);font-variant-numeric:tabular-nums}
   .deploy .row{display:block;white-space:nowrap}
-  .deploy b{font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  .deploy b{font-size:10px;font-weight:600;letter-spacing:.02em;
             color:#7d8b9b;margin-right:6px}
   .deploy:not([data-ready]){visibility:hidden}
   @media (max-width:820px){
@@ -109,8 +109,7 @@
 <header>
   <div id="deploy" class="deploy">
     <span class="row"><b>Deployed</b><time id="deploy-time" datetime="{{DEPLOY_ISO}}">{{DEPLOY_HUMAN}}</time></span>
-    <span class="row"><b>Gallery</b><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></span>
-    <span class="row"><b>Site</b><time id="site-time" datetime="{{SITE_ISO}}">{{SITE_HUMAN}}</time></span>
+    <span class="row"><b>cat-gallery main</b><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></span>
   </div>
   <h1>Cat <em>Felis catus</em> — photo gallery</h1>
   <p class="sub"><span id="total">0</span> photographs · <span id="nsrc">0</span> sources ·
@@ -149,7 +148,8 @@
 <footer>
   <details><summary>Credits &amp; licences</summary><ol id="credits"></ol></details>
   <p>Captions and licences belong to their photographers. Source favorites are from
-     Flickr / iNaturalist at harvest time. Favorites are per-browser until a shared backend is enabled.</p>
+     Flickr / iNaturalist at harvest time. Favorites are per-browser until a shared backend is enabled.
+     · <a href="https://csnti.net/" rel="noopener">More projects on csnti.net&nbsp;↗</a></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -352,15 +352,14 @@ DATA.forEach(d => {
 chips(); render();
 
 /* Deploy stamp.
-   Preferred path: the csnti.net buildspec substitutes all six placeholders
+   Preferred path: the csnti.net buildspec substitutes these placeholders
    while copying docs/ into dist/ and marks the element data-ready, so the
    times are baked into the HTML at build time:
      DEPLOY_*  - when this deployment's gallery was built
      GALLERY_* - last update to cat-gallery main
-     SITE_*    - last update to csnti.net main
    On cat-gallery's own Pages build nothing is substituted, so the JS fills
    the gaps: Last-Modified for the deploy time, and the public GitHub API for
-   the two commit dates. Anything unresolvable leaves the stamp hidden. */
+   the commit date. Anything unresolvable leaves the stamp hidden. */
 (async () => {
   const box = $('#deploy');
   if (!box) return;
@@ -392,14 +391,8 @@ chips(); render();
       .then(x => set(gal, x.date, 'cat-gallery main at ' + x.sha))
       .catch(() => {}));
   }
-  const site = $('#site-time');
-  if (site && !ISO.test(site.dateTime)) {
-    jobs.push(api('csnti/csnti.net')
-      .then(x => set(site, x.date, 'csnti.net main at ' + x.sha))
-      .catch(() => {}));
-  }
   await Promise.allSettled(jobs);
-  if ([dep, gal, site].some(el => el && ISO.test(el.dateTime))) box.dataset.ready = '';
+  if ([dep, gal].some(el => el && ISO.test(el.dateTime))) box.dataset.ready = '';
 })();
 </script>
 </body>
