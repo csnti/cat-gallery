@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat — Felis catus · photo gallery</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#131a22; --panel2:#1a232e; --line:#243040;
+    --text:#e6edf3; --muted:#93a1b1; --accent:#35d0ba;
+    --tree:#3fb950; --climb:#d29922; --hab:#58a6ff; --flag:#f0883e; --play:#c678dd; --sleep:#e5c07b;
+  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 20% -10%,#14212b 0%,var(--bg) 55%) no-repeat,var(--bg);
+       color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:28px clamp(16px,4vw,48px) 60px}
+  header,main,.bar,.note,footer{max-width:1500px;margin-left:auto;margin-right:auto}
+  h1{font-size:clamp(22px,3vw,34px);margin:0 0 6px;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  .sub{color:var(--muted);margin:0}
+  .note{margin-top:16px;margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+        background:#101820;color:#b8c4d0;font-size:13px}
+  .note b{color:#e6edf3}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
+        padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;
+        display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .chip:hover{border-color:#3a4a5e;background:var(--panel2)}
+  .chip[aria-pressed="true"]{background:var(--accent);color:#05221e;border-color:var(--accent);font-weight:600}
+  .chip .n{opacity:.75;font-variant-numeric:tabular-nums}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;
+              padding:7px 14px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--text);font-weight:600}
+  #q{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
+     padding:7px 14px;font:inherit;font-size:13.5px;min-width:200px;outline:none}
+  #q:focus{border-color:var(--accent)}
+  h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+         margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h2.sec .n{color:#5d6b7a;font-weight:400}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  figure.card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+              cursor:zoom-in;position:relative;transition:.18s;display:flex;flex-direction:column}
+  figure.card:hover{transform:translateY(-2px);border-color:#3a4a5e;box-shadow:0 10px 26px -12px #000}
+  .thumbWrap{position:relative;aspect-ratio:4/3;background:#0a0e13;overflow:hidden}
+  .thumbWrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  figure.card:hover .thumbWrap img{transform:scale(1.045)}
+  .badge{position:absolute;top:9px;left:9px;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;
+         background:#0b0f14cc;backdrop-filter:blur(4px);border:1px solid #ffffff1f;display:flex;align-items:center;
+         gap:6px;color:#dfe8f1}
+  .flag{position:absolute;top:9px;right:52px;font-size:11px;font-weight:600;padding:4px 7px;border-radius:6px;
+        background:#f0883e26;border:1px solid #f0883e66;color:#ffcf9e}
+  .heart{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:9px;border:1px solid #ffffff1f;
+         background:#0b0f14b3;color:#cfd9e3;font-size:17px;line-height:1;cursor:pointer;
+         display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:.15s}
+  .heart:hover{background:#16202b;color:#fff}
+  .heart.on{color:#ff5d7a;border-color:#ff5d7a55;background:#ff5d7a1a}
+  .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+  .meta .t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta .c{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{color:var(--muted);margin:26px 0}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+  footer summary{cursor:pointer;color:#c9d4df}
+  footer ol{padding-left:18px} footer li{margin:6px 0}
+  footer a,.lb a{color:var(--accent);text-decoration:none} footer a:hover{text-decoration:underline}
+  .lb{position:fixed;inset:0;background:#05080bf2;display:none;z-index:50;
+      grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
+  .lb.on{display:grid}
+  .lb .stage{position:relative;display:flex;align-items:center;justify-content:center;padding:24px;min-width:0}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px -20px #000}
+  .lb .side{background:var(--panel);border-left:1px solid var(--line);padding:22px;overflow:auto}
+  .lb h2{margin:0 0 4px;font-size:17px;line-height:1.3}
+  .lb .cap{color:#c2cedb;font-size:13.5px;margin:10px 0 14px;white-space:pre-wrap}
+  .lb .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+  .lb .row span:first-child{color:var(--muted)} .lb .row span:last-child{text-align:right}
+  .lb .favbtn{margin:4px 0 10px;appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+              border-radius:9px;padding:9px 12px;font:inherit;font-size:13.5px;cursor:pointer;width:100%}
+  .lb .favbtn.on{background:#ff5d7a1a;border-color:#ff5d7a66;color:#ffb3c1}
+  .lbBtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+         border:1px solid #ffffff22;background:#0b0f14b3;color:#fff;font-size:22px;cursor:pointer;
+         display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .lbBtn:hover{background:#16202b}
+  #prev{left:12px} #next{right:12px}
+  #close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:8px;border:1px solid #ffffff22;
+         background:#0b0f14b3;color:#fff;font-size:18px;cursor:pointer}
+  .count{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#aeb9c5;font-size:12.5px;
+         background:#0b0f14a6;padding:4px 10px;border-radius:999px;border:1px solid #ffffff14}
+  .flaglist{margin:10px 0 0;padding-left:16px;color:#ffcf9e;font-size:12.5px}
+  @media (max-width:820px){
+    .lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+    .lb .side{border-left:0;border-top:1px solid var(--line);max-height:44vh}
+    .lb img{max-height:50vh} .lbBtn{width:40px;height:40px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cat <em>Felis catus</em> — photo gallery</h1>
+  <p class="sub"><span id="total">0</span> photographs · <span id="nsrc">0</span> sources ·
+     <span id="nfav">0</span> favorited · click any photo to enlarge</p>
+</header>
+
+<div class="note">
+  <b>Selection:</b> the 40 are ranked by source favorites from Flickr and
+  iNaturalist, capped at four per photographer, then screened with a local vision
+  model to remove non-cat frames. <b>Favorites</b> here are stored in this browser — no account,
+  no cookies. Shared favorites need a small backend and are not enabled yet.
+</div>
+
+<div class="bar">
+  <div class="seg" id="sort" role="group" aria-label="Sort">
+    <button data-sort="fav" aria-pressed="true">Top favorites</button>
+    <button data-sort="new" aria-pressed="false">Newest</button>
+    <button data-sort="curated" aria-pressed="false">Curated</button>
+  </div>
+  <input id="q" type="search" placeholder="Search captions, places, photographers…" aria-label="Search">
+  <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+
+<main>
+  <section id="favSection" hidden>
+    <h2 class="sec">Your top favorites <span class="n" id="favCount"></span></h2>
+    <div class="grid" id="favGrid"></div>
+  </section>
+  <section>
+    <h2 class="sec" id="allTitle">All photos</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+  <div class="empty" id="empty" hidden>No photos match that filter.</div>
+</main>
+
+<footer>
+  <details><summary>Credits &amp; licences</summary><ol id="credits"></ol></details>
+  <p>Captions and licences belong to their photographers. Source favorites are from
+     Flickr / iNaturalist at harvest time. Favorites are per-browser until a shared backend is enabled.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="stage">
+    <img id="lbImg" alt="">
+    <button class="lbBtn" id="prev" aria-label="Previous photo">‹</button>
+    <button class="lbBtn" id="next" aria-label="Next photo">›</button>
+    <button id="close" aria-label="Close">✕</button>
+    <div class="count" id="count"></div>
+  </div>
+  <aside class="side">
+    <h2 id="lbTitle"></h2>
+    <p class="cap" id="lbCap"></p>
+    <button class="favbtn" id="lbFav">♡ Favorite</button>
+    <div class="row"><span>Photographer</span><span id="lbCredit"></span></div>
+    <div class="row"><span>Licence</span><span id="lbLic"></span></div>
+    <div class="row"><span>Added</span><span id="lbAdded"></span></div>
+    <div class="row"><span>Source favorites</span><span id="lbFaves"></span></div>
+    <div class="row"><span>Source</span><span id="lbSrc"></span></div>
+    <div class="row"><span>File</span><span id="lbFile"></span></div>
+    <ul class="flaglist" id="lbFlags"></ul>
+  </aside>
+</div>
+
+<script src="catalog.js"></script>
+<script>
+const DATA = (window.CATALOG || []).slice();
+const FAV_KEY = 'cat-favs-v1';
+const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+const TIERS = {portrait:["Portrait","--tree"],kitten:["Kitten","--climb"],tree:["In a tree / climbing","--hab"],sleep:["Sleeping / loafing","--play"],play:["Play / hunt","--sleep"]};
+const $ = s => document.querySelector(s);
+let sortMode = 'fav', tier = 'all', query = '', view = [];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isFav = id => favs.has(id);
+function saveFavs(){ localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); updateCounts(); }
+function toggleFav(id){
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  saveFavs(); render(); if ($('#lb').classList.contains('on')) syncLbFav();
+}
+
+function matchesQuery(d){
+  if (!query) return true;
+  const hay = [d.title,d.caption,d.credit,d.source,(d.flags||[]).join(' '),String(d.faves||''),(TIERS[d.tier]||[''])[0]].join(' ').toLowerCase();
+  return hay.includes(query);
+}
+function matches(d){
+  return (tier === 'all' || d.tier === tier) && matchesQuery(d);
+}
+function order(list){
+  const a = list.slice();
+  if (sortMode === 'new') a.sort((x,y)=> String(y.added_at||'').localeCompare(String(x.added_at||'')));
+  if (sortMode === 'fav'){
+    const top = a.filter(d=>isFav(d.id)).slice(0,20);
+    const rest = a.filter(d=>!top.includes(d));
+    return {top, rest};
+  }
+  return {top:[], rest:a};
+}
+function card(d){
+  const [lab,col] = TIERS[d.tier] || ['Photo','--tree'];
+  const flags = d.flags || [];
+  const flagText = !d.commercial_ok ? 'NC' : (flags.length ? '⚠ unverified' : '');
+  const flagTitle = !d.commercial_ok ? 'Non-commercial licence' : flags.join(', ');
+  const fig = document.createElement('figure');
+  fig.className = 'card'; fig.tabIndex = 0; fig.setAttribute('role','button');
+  fig.setAttribute('aria-label','Open photo: '+(d.title||''));
+  fig.innerHTML =
+    `<div class="thumbWrap"><img loading="lazy" src="${esc(d.file)}" alt="${esc((d.title||'')+' — '+(d.caption||''))}">
+       <div class="badge"><i class="dot" style="background:var(${col})"></i>${lab}</div>
+       ${flagText ? `<div class="flag" title="${esc(flagTitle)}">${flagText}</div>` : ''}
+       <button class="heart ${isFav(d.id)?'on':''}" aria-label="Favorite" aria-pressed="${isFav(d.id)}"
+               data-id="${esc(d.id)}">${isFav(d.id)?'♥':'♡'}</button>
+     </div>
+     <div class="meta"><div class="t">${esc(d.title)}</div>
+       <div class="c">${esc(d.credit)} · ${esc(d.license||'see source')}${d.faves ? ' · ♥ '+d.faves : ''}</div></div>`;
+  fig.addEventListener('click', e => {
+    if (e.target.closest('.heart')) { e.stopPropagation(); toggleFav(d.id); return; }
+    openById(d.id);
+  });
+  fig.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openById(d.id); }
+    if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFav(d.id); }
+  });
+  return fig;
+}
+function fill(grid, list){
+  grid.innerHTML = '';
+  list.forEach(d => grid.append(card(d)));
+}
+function render(){
+  const base = DATA.filter(matches);
+  const {top, rest} = order(base);
+  view = top.concat(rest);
+
+  $('#favSection').hidden = top.length === 0;
+  $('#favCount').textContent = top.length ? `(${top.length})` : '';
+  fill($('#favGrid'), top);
+
+  $('#allTitle').textContent = sortMode === 'fav'
+      ? (top.length ? 'Everything else' : 'All photos')
+      : (sortMode === 'new' ? 'Newest first' : 'Curated order');
+  fill($('#grid'), rest);
+
+  $('#empty').hidden = base.length > 0;
+  updateCounts();
+}
+function updateCounts(){
+  $('#total').textContent = DATA.length;
+  $('#nsrc').textContent = new Set(DATA.map(d=>d.source)).size;
+  $('#nfav').textContent = favs.size;
+  document.querySelectorAll('.heart').forEach(b=>{
+    const on = isFav(b.dataset.id);
+    b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', on);
+  });
+}
+function chips(){
+  const wrap = $('#chips'); wrap.innerHTML = '';
+  const counts = {all: DATA.filter(matchesQuery).length};
+  DATA.filter(matchesQuery).forEach(d => counts[d.tier] = (counts[d.tier]||0) + 1);
+  const mk = (label,val,n) => {
+    const b = document.createElement('button');
+    b.className='chip'; b.type='button'; b.dataset.tier=val;
+    b.setAttribute('aria-pressed', tier===val ? 'true':'false');
+    b.innerHTML = (val!=='all'?`<i class="dot" style="background:var(${TIERS[val][1]})"></i>`:'')+
+                  `<span>${label}</span><span class="n">${n}</span>`;
+    return b;
+  };
+  wrap.append(mk('All', 'all', DATA.length));
+  for (const t of ['portrait','kitten','tree','sleep','play']) if (counts[t]) wrap.append(mk(TIERS[t][0], t, counts[t]));
+  wrap.onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    tier = b.dataset.tier;
+    wrap.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b?'true':'false'));
+    render();
+  };
+}
+
+/* lightbox */
+let cur = 0;
+function openById(id){ const i = view.findIndex(d=>d.id===id); if (i>=0) open(i); }
+function open(i){
+  cur = i; const d = view[i]; if (!d) return;
+  $('#lbImg').src = d.file; $('#lbImg').alt = (d.title||'')+' — '+(d.caption||'');
+  $('#lbTitle').textContent = d.title || 'Untitled';
+  $('#lbCap').textContent = d.caption || '';
+  $('#lbCredit').textContent = d.credit || '—';
+  $('#lbLic').textContent = d.license || '—';
+  $('#lbAdded').textContent = d.added_at || '—';
+  $('#lbFaves').textContent = d.faves ? `${d.faves}${d.faves_scope ? ' ('+d.faves_scope+')' : ''}` : '—';
+  $('#lbSrc').innerHTML = d.page ? `<a href="${esc(d.page)}" target="_blank" rel="noopener">${esc(d.source)} ↗</a>` : esc(d.source||'');
+  $('#lbFile').textContent = `${d.w}×${d.h}`;
+  const fl = d.flags || [];
+  $('#lbFlags').innerHTML = fl.length ? fl.map(f=>`<li>${esc(f)}</li>`).join('') : '';
+  $('#count').textContent = `${i+1} / ${view.length}`;
+  syncLbFav();
+  $('#lb').classList.add('on'); document.body.style.overflow = 'hidden'; $('#close').focus();
+}
+function syncLbFav(){
+  const d = view[cur]; if (!d) return;
+  const b = $('#lbFav'), on = isFav(d.id);
+  b.classList.toggle('on', on);
+  b.textContent = on ? '♥ Favorited' : '♡ Favorite';
+}
+function closeLb(){ $('#lb').classList.remove('on'); document.body.style.overflow=''; }
+function step(k){ if(!$('#lb').classList.contains('on')) return; cur=(cur+k+view.length)%view.length; open(cur); }
+$('#close').onclick = closeLb;
+$('#prev').onclick = ()=>step(-1);
+$('#next').onclick = ()=>step(1);
+$('#lbFav').onclick = ()=>{ const d=view[cur]; if(d) toggleFav(d.id); };
+$('#lb').addEventListener('click', e => { if (e.target.id==='lb' || e.target.classList.contains('stage')) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closeLb();
+  if (e.key==='ArrowLeft') step(-1);
+  if (e.key==='ArrowRight') step(1);
+  if (e.key==='/' && document.activeElement!==$('#q')) { e.preventDefault(); $('#q').focus(); }
+  if (e.key.toLowerCase()==='f' && $('#lb').classList.contains('on')) {
+    const d=view[cur]; if(d){ e.preventDefault(); toggleFav(d.id); }
+  }
+});
+
+/* controls */
+$('#sort').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sortMode = b.dataset.sort;
+  $('#sort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+  render();
+};
+$('#q').oninput = e => { query = e.target.value.trim().toLowerCase(); chips(); render(); };
+
+/* credits */
+const cl = $('#credits');
+DATA.forEach(d => {
+  const li = document.createElement('li');
+  li.innerHTML = `<b>${esc(d.title)}</b> — ${esc(d.credit)} — <span>${esc(d.license||'see source')}</span> — ` +
+    (d.page ? `<a href="${esc(d.page)}" target="_blank" rel="noopener">source</a>` : '');
+  cl.append(li);
+});
+
+chips(); render();
+</script>
+</body>
+</html>

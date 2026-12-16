@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Harvest working files (metadata and final selection are kept; large files are not)
+harvest/downloads/
+harvest/contact_*.jpg
+harvest/flickr_detail_cache.json
+harvest/new_flickr.json
+harvest/shortlist_downloaded.json
+harvest/pool_downloaded.json
+harvest/clip/
+harvest/vlm/
+
+# Crawler staging
+crawler/inbox/*
+!crawler/inbox/.gitkeep
+crawler/rejected/*
+!crawler/rejected/.gitkeep
+crawler/crawl.log
+crawler/.lock
