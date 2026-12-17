@@ -359,7 +359,9 @@ chips(); render();
      GALLERY_* - last update to cat-gallery main
    On cat-gallery's own Pages build nothing is substituted, so the JS fills
    the gaps: Last-Modified for the deploy time, and the public GitHub API for
-   the commit date. Anything unresolvable leaves the stamp hidden. */
+   the commit date. Anything unresolvable leaves the stamp hidden.
+   Both are shown in US format on Pacific time (America/Los_Angeles, so PST
+   in winter and PDT during daylight saving). */
 (async () => {
   const box = $('#deploy');
   if (!box) return;
@@ -367,8 +369,8 @@ chips(); render();
   const set = (el, date, note) => {
     if (!el || isNaN(date)) return false;
     el.dateTime = date.toISOString();
-    el.textContent = date.toLocaleString(undefined, {year:'numeric', month:'short', day:'numeric',
-      hour:'2-digit', minute:'2-digit', timeZoneName:'short'});
+    el.textContent = date.toLocaleString('en-US', {year:'numeric', month:'short', day:'numeric',
+      hour:'numeric', minute:'2-digit', timeZoneName:'short', timeZone:'America/Los_Angeles'});
     if (note) el.title = note;
     return true;
   };
