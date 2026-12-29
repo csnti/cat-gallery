@@ -54,10 +54,14 @@
     --shadow:var(--night-shadow);
     --fav-bg:var(--night-fav-bg); --fav-line:var(--night-fav-line); --fav-text:var(--night-fav-text);
 
-    /* The foot stamp keeps csnti.net's Deployed greys — its own muted pair —
+    /* The foot stamp keeps csnti.net's Deployed greys — its own pair —
        rather than the gallery's, so the credit reads at the same weight as the
-       homepage caption it mirrors. */
-    --stamp-text:#b6c2ce;
+       homepage caption it mirrors. In Solarized Light both tones step down to
+       base01 and base00 instead of the page's dim/muted: base1 on base3 is
+       2.5:1 and base0 is 2.9:1, under the 4.5:1 a 10/11px caption needs, and
+       base01/base00 are the tones the page's own text already uses. */
+    --stamp-label:#7d8b9b;
+    --stamp-time:#b6c2ce;
 
     /* The link home is the same link as csnti.net's GitHub one, so it takes
        that page's ink (its --fg) rather than this page's --text: on the night
@@ -88,7 +92,8 @@
       --fav-bg:color-mix(in srgb,var(--sun-fav-bg) calc(var(--shift) * 100%),var(--night-fav-bg));
       --fav-line:color-mix(in srgb,var(--sun-fav-line) calc(var(--shift) * 100%),var(--night-fav-line));
       --fav-text:color-mix(in srgb,var(--sun-fav-text) calc(var(--shift) * 100%),var(--night-fav-text));
-      --stamp-text:color-mix(in srgb,var(--sun-muted) calc(var(--shift) * 100%),#b6c2ce);
+      --stamp-label:color-mix(in srgb,#586e75 calc(var(--shift) * 100%),#7d8b9b);
+      --stamp-time:color-mix(in srgb,#657b83 calc(var(--shift) * 100%),#b6c2ce);
       --link-text:color-mix(in srgb,var(--sun-text) calc(var(--shift) * 100%),#f0ffff);
     }
   }
@@ -124,21 +129,21 @@
   .theme input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* The repo stamp is a credit at the foot of the page: bottom-left, in
      csnti.net's own stamp type — the same sans stack, the same 11px/1.55 on
-     tabular figures, the same 400 weight, and the same greys as its Deployed
-     caption rather than the page's muted token — and hidden until its date is
-     known. It repeats the homepage's footer geometry exactly: the 8px gap the
-     caption keeps under its link, and the same 4px drop, so the credit lands
-     on the same lines as the homepage's pair — 12px under the link, 36px above
-     the bottom edge. The family is named rather than inherited from <body> so
-     the contract is visible in one place and cannot drift when the body font
+     tabular figures, the same 400 weight, and the same --stamp-label and
+     --stamp-time tones as its Deployed caption rather than the page's muted
+     token — and hidden until its date is known. It repeats the homepage's
+     footer geometry exactly: a plain 12px margin above it, no translate, so
+     the credit lands 12px under the link on both pages and the glyphs sit on
+     the same pixel grid. The family is named rather than inherited from <body>
+     so the contract is visible in one place and cannot drift when the body font
      changes; the antialiasing is inherited from <body> like every other run of
      text here, which is the same request the homepage makes. */
-  .stamp{margin:8px 0 0;transform:translateY(4px);
+  .stamp{margin:12px 0 0;
          font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         font-size:11px;font-weight:400;line-height:1.55;color:var(--stamp-text);
+         font-size:11px;font-weight:400;line-height:1.55;color:var(--stamp-time);
          font-variant-numeric:tabular-nums}
   .stamp b{font-size:10px;font-weight:400;letter-spacing:.02em;
-           color:var(--dim);margin-right:6px}
+           color:var(--stamp-label);margin-right:6px}
   .stamp:not([data-ready]){visibility:hidden}
   @media (max-width:820px){
     .rail{position:static;margin:0 0 16px auto;gap:4px;width:max-content}
@@ -152,9 +157,6 @@
     .rail{width:auto;margin-left:0;align-items:flex-end}
     .theme{height:34px;gap:6px;font-size:8px}
     .theme input[type="range"]{width:96px}
-    /* csnti.net drops its stamp's 4px offset on a phone, where its footer is
-       in the flow; drop it here too so the credit keeps the same line */
-    .stamp{transform:none}
   }
   @media (max-width:420px){
     body{padding:12px}
