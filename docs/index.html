@@ -118,10 +118,18 @@
         align-items:flex-start;gap:4px}
   /* Same control, same features and the same seat as csnti.net: the uppercase
      micro-labels, the 132px track, and a 40px row that centres the knob on the
-     heading line. */
+     heading line.
+     line-height:normal is load-bearing, not housekeeping. This page inherits
+     `font:15px/1.5` from <body>, so the 9.5px labels get a 14.25px line box
+     while csnti.net's labels get the font's own ~11px box. Flex centres either
+     box on the track, but the browser rasterises the glyphs from the line box,
+     so the extra half-leading lifted these two labels one pixel above the
+     track — the gallery's "Night" sat a pixel higher than the homepage's. The
+     homepage names `normal` too, so both pages state the same leading instead
+     of one inheriting it and the other not. */
   .theme{display:flex;align-items:center;gap:9px;height:40px;align-self:flex-end;
          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+         font-size:9.5px;line-height:normal;letter-spacing:.09em;text-transform:uppercase;
          color:var(--muted);white-space:nowrap}
   /* the homepage lets its range input size as content-box, so match it: the
      track then has the same width in every engine, not just Firefox */
