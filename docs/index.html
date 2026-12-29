@@ -59,6 +59,13 @@
        homepage caption it mirrors. */
     --stamp-text:#b6c2ce;
 
+    /* The link home is the same link as csnti.net's GitHub one, so it takes
+       that page's ink (its --fg) rather than this page's --text: on the night
+       palette the homepage's azure white and the gallery's cooler white are a
+       few points apart, and the two links should not differ at any slider
+       position. In Solarized Light the two inks are already both base00. */
+    --link-text:#f0ffff;
+
     --tree:#3fb950; --climb:#d29922; --hab:#58a6ff; --flag:#f0883e; --play:#c678dd; --sleep:#e5c07b;
   }
   @supports (color:color-mix(in srgb,red,blue)){
@@ -82,12 +89,19 @@
       --fav-line:color-mix(in srgb,var(--sun-fav-line) calc(var(--shift) * 100%),var(--night-fav-line));
       --fav-text:color-mix(in srgb,var(--sun-fav-text) calc(var(--shift) * 100%),var(--night-fav-text));
       --stamp-text:color-mix(in srgb,var(--sun-muted) calc(var(--shift) * 100%),#b6c2ce);
+      --link-text:color-mix(in srgb,var(--sun-text) calc(var(--shift) * 100%),#f0ffff);
     }
   }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
   body{background:radial-gradient(1200px 600px at 20% -10%,var(--glow) 0%,var(--bg) 55%) no-repeat,var(--bg);
        color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       -webkit-font-smoothing:antialiased;
+       /* Grayscale antialiasing with stem darkening off. csnti.net asks for the
+          same on its <body>, so the shared serif links and the 10px/11px stamp
+          both pages carry rasterise alike: on macOS's default the caption's
+          stems darken by about a third of a pixel and it reads as semibold.
+          The -moz- twin puts Gecko on the same rendering; neither property does
+          anything off macOS. */
+       -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
        padding:24px 28px 40px}
   /* Same content box as csnti.net: the homepage has no max-width, so the
      gallery does not either. Both pages now share the 28px side margin, which
@@ -110,18 +124,18 @@
   .theme input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* The repo stamp is a credit at the foot of the page: bottom-left, in
      csnti.net's own stamp type — the same sans stack, the same 11px/1.55 on
-     tabular figures, and the same greys as its Deployed caption rather than
-     the page's muted token — and hidden until its date is known. It repeats
-     the homepage's footer geometry exactly: the 8px gap the caption keeps
-     under its link, and the same 4px drop, so the credit lands on the same
-     lines as the homepage's pair — 12px under the link, 36px above the
-     bottom edge. The smoothing is reset for the same reason as the link:
-     the gallery body asks for grayscale antialiasing, which draws the type
-     thinner than the homepage does. */
+     tabular figures, the same 400 weight, and the same greys as its Deployed
+     caption rather than the page's muted token — and hidden until its date is
+     known. It repeats the homepage's footer geometry exactly: the 8px gap the
+     caption keeps under its link, and the same 4px drop, so the credit lands
+     on the same lines as the homepage's pair — 12px under the link, 36px above
+     the bottom edge. The family is named rather than inherited from <body> so
+     the contract is visible in one place and cannot drift when the body font
+     changes; the antialiasing is inherited from <body> like every other run of
+     text here, which is the same request the homepage makes. */
   .stamp{margin:8px 0 0;transform:translateY(4px);
          font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         font-size:11px;line-height:1.55;color:var(--stamp-text);
-         -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;
+         font-size:11px;font-weight:400;line-height:1.55;color:var(--stamp-text);
          font-variant-numeric:tabular-nums}
   .stamp b{font-size:10px;font-weight:400;letter-spacing:.02em;
            color:var(--dim);margin-right:6px}
@@ -205,18 +219,19 @@
   .empty{color:var(--muted);margin:26px 0}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
   /* The link home, set exactly like the GitHub link at the foot of csnti.net:
-     the same Garamond at the same size, the same 8px gap to an 18px icon
-     tinted with the soft token, the words underlined on hover, and the credit
-     beneath. The size is the keyword csnti.net uses (`large`, from the div
-     rule) rather than a fixed 18px, so both pages track the browser's own
-     default text size. The smoothing is reset to the inherited default: the
-     gallery body asks for grayscale antialiasing, which on macOS draws the
-     serif visibly thinner than the homepage's default rendering. */
+     the same Garamond at the same size, the same 400 weight, the same 8px gap
+     to an 18px icon tinted with the soft token, the words underlined on hover,
+     and the credit beneath. The size is the keyword csnti.net uses (`large`,
+     from its div rule) rather than a fixed 18px, so both pages track the
+     browser's own default text size. The family, size, weight and line-height
+     are named here just as csnti.net's .gh names them, so neither link leans on
+     an inherited value the other page might not have. The ink is the --link-text
+     token rather than this page's --text, for the reason given beside it. */
   .home{margin:8px 0 0;display:flex;align-items:center}
   .home a{display:inline-flex;align-items:center;gap:8px;
-          font-family:Garamond,Georgia,serif;font-size:large;line-height:normal;
-          -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;
-          color:var(--text)}
+          font-family:Garamond,Georgia,serif;font-size:large;font-weight:400;
+          line-height:normal;
+          color:var(--link-text)}
   .home a svg{flex:none;display:block;width:18px;height:18px;color:var(--soft)}
   .home a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
   .home a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
