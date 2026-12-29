@@ -3,41 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f14">
+<script>
+  /* Apply the saved palette before anything is painted, so following a link
+     from csnti.net never flashes the other theme. The slider script below
+     writes the same key, and the homepage reads and writes it too, so the
+     choice follows the visitor across csnti.net. */
+  try {
+    const v = Math.min(100, Math.max(0, +localStorage.getItem('csnti-shift')));
+    document.documentElement.style.setProperty('--shift', v / 100);
+    document.documentElement.style.colorScheme = v > 50 ? 'light' : 'dark';
+  } catch (e) {}
+</script>
 <title>Cat — Felis catus · photo gallery</title>
 <style>
   :root{
-    --bg:#0b0f14; --panel:#131a22; --panel2:#1a232e; --line:#243040;
-    --text:#e6edf3; --muted:#93a1b1; --accent:#35d0ba;
+    /* 0 = the gallery's night palette, 1 = Solarized Light. The slider in the
+       top-right rail sets --shift, and every colour the page uses is a blend of
+       the two palettes below, so the page cross-fades between them. The
+       category colours stay fixed: they label photos, not the page. */
+    --shift:0;
+
+    --night-bg:#0b0f14; --night-panel:#131a22; --night-panel2:#1a232e;
+    --night-line:#243040; --night-line-hi:#3a4a5e;
+    --night-text:#e6edf3; --night-muted:#93a1b1; --night-soft:#c2cedb;
+    --night-dim:#7d8b9b; --night-accent:#35d0ba; --night-on-accent:#05221e;
+    --night-glow:#14212b; --night-inset:#101820; --night-thumb:#0a0e13;
+    --night-shadow:rgba(0,0,0,.55);
+    --night-fav-bg:rgba(255,93,122,.10); --night-fav-line:rgba(255,93,122,.40);
+    --night-fav-text:#ffb3c1;
+
+    /* Solarized Light: base3 base2 base1 base0 base00, blue accent */
+    --sun-bg:#fdf6e3; --sun-panel:#eee8d5; --sun-panel2:#e4ddc9;
+    --sun-line:#ded7c3; --sun-line-hi:#c9c2ae;
+    --sun-text:#657b83; --sun-muted:#93a1a1; --sun-soft:#586e75;
+    --sun-dim:#839496; --sun-accent:#268bd2; --sun-on-accent:#fdf6e3;
+    --sun-glow:#f7efda; --sun-inset:#f4ecda; --sun-thumb:#e4ddc9;
+    --sun-shadow:rgba(38,58,66,.16);
+    --sun-fav-bg:rgba(203,75,100,.10); --sun-fav-line:rgba(203,75,100,.35);
+    --sun-fav-text:#a33050;
+
+    /* the night values are the fallback, so a browser without color-mix keeps
+       the current look and the slider idles */
+    --bg:var(--night-bg); --panel:var(--night-panel); --panel2:var(--night-panel2);
+    --line:var(--night-line); --line-hi:var(--night-line-hi);
+    --text:var(--night-text); --muted:var(--night-muted); --soft:var(--night-soft);
+    --dim:var(--night-dim); --accent:var(--night-accent); --on-accent:var(--night-on-accent);
+    --glow:var(--night-glow); --inset:var(--night-inset); --thumb:var(--night-thumb);
+    --shadow:var(--night-shadow);
+    --fav-bg:var(--night-fav-bg); --fav-line:var(--night-fav-line); --fav-text:var(--night-fav-text);
+
     --tree:#3fb950; --climb:#d29922; --hab:#58a6ff; --flag:#f0883e; --play:#c678dd; --sleep:#e5c07b;
   }
+  @supports (color:color-mix(in srgb,red,blue)){
+    :root{
+      --bg:color-mix(in srgb,var(--sun-bg) calc(var(--shift) * 100%),var(--night-bg));
+      --panel:color-mix(in srgb,var(--sun-panel) calc(var(--shift) * 100%),var(--night-panel));
+      --panel2:color-mix(in srgb,var(--sun-panel2) calc(var(--shift) * 100%),var(--night-panel2));
+      --line:color-mix(in srgb,var(--sun-line) calc(var(--shift) * 100%),var(--night-line));
+      --line-hi:color-mix(in srgb,var(--sun-line-hi) calc(var(--shift) * 100%),var(--night-line-hi));
+      --text:color-mix(in srgb,var(--sun-text) calc(var(--shift) * 100%),var(--night-text));
+      --muted:color-mix(in srgb,var(--sun-muted) calc(var(--shift) * 100%),var(--night-muted));
+      --soft:color-mix(in srgb,var(--sun-soft) calc(var(--shift) * 100%),var(--night-soft));
+      --dim:color-mix(in srgb,var(--sun-dim) calc(var(--shift) * 100%),var(--night-dim));
+      --accent:color-mix(in srgb,var(--sun-accent) calc(var(--shift) * 100%),var(--night-accent));
+      --on-accent:color-mix(in srgb,var(--sun-on-accent) calc(var(--shift) * 100%),var(--night-on-accent));
+      --glow:color-mix(in srgb,var(--sun-glow) calc(var(--shift) * 100%),var(--night-glow));
+      --inset:color-mix(in srgb,var(--sun-inset) calc(var(--shift) * 100%),var(--night-inset));
+      --thumb:color-mix(in srgb,var(--sun-thumb) calc(var(--shift) * 100%),var(--night-thumb));
+      --shadow:color-mix(in srgb,var(--sun-shadow) calc(var(--shift) * 100%),var(--night-shadow));
+      --fav-bg:color-mix(in srgb,var(--sun-fav-bg) calc(var(--shift) * 100%),var(--night-fav-bg));
+      --fav-line:color-mix(in srgb,var(--sun-fav-line) calc(var(--shift) * 100%),var(--night-fav-line));
+      --fav-text:color-mix(in srgb,var(--sun-fav-text) calc(var(--shift) * 100%),var(--night-fav-text));
+    }
+  }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
-  body{background:radial-gradient(1200px 600px at 20% -10%,#14212b 0%,var(--bg) 55%) no-repeat,var(--bg);
+  body{background:radial-gradient(1200px 600px at 20% -10%,var(--glow) 0%,var(--bg) 55%) no-repeat,var(--bg);
        color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       -webkit-font-smoothing:antialiased;padding:28px clamp(16px,4vw,48px) 60px}
-  header,main,.bar,.note,footer{max-width:1500px;margin-left:auto;margin-right:auto}
+       -webkit-font-smoothing:antialiased;padding:24px 28px 40px}
+  /* Same content box as csnti.net: the homepage has no max-width, so the
+     gallery does not either. Both pages now share the 28px side margin, which
+     puts the theme control on the same right edge. */
+  header,main,.bar,.note,footer{max-width:none;margin-left:0;margin-right:0}
   header{position:relative}
-  .deploy{position:absolute;top:0;right:0;text-align:right;font-size:11px;line-height:1.55;
-          color:var(--muted);font-variant-numeric:tabular-nums}
-  .deploy .row{display:block;white-space:nowrap}
-  .deploy b{font-size:10px;font-weight:600;letter-spacing:.02em;
-            color:#7d8b9b;margin-right:6px}
-  .deploy:not([data-ready]){visibility:hidden}
+  /* The theme control sits in the top-right corner on its own. */
+  .rail{position:absolute;top:0;right:0;display:flex;flex-direction:column;
+        align-items:flex-start;gap:4px}
+  /* Same control, same features and the same seat as csnti.net: the uppercase
+     micro-labels, the 132px track, and a 40px row that centres the knob on the
+     heading line. */
+  .theme{display:flex;align-items:center;gap:9px;height:40px;align-self:flex-end;
+         font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+         color:var(--muted);white-space:nowrap}
+  /* the homepage lets its range input size as content-box, so match it: the
+     track then has the same width in every engine, not just Firefox */
+  .theme input[type="range"]{width:132px;margin:0;box-sizing:content-box;accent-color:var(--accent);cursor:pointer}
+  .theme input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  /* The repo stamp is a credit at the foot of the page: bottom-left, in the
+     same 11px tabular figures csnti.net uses for its deploy stamp, and hidden
+     until its date is known. */
+  .stamp{margin:14px 0 0;font-size:11px;line-height:1.55;color:var(--muted);
+         font-variant-numeric:tabular-nums}
+  .stamp b{font-size:10px;font-weight:600;letter-spacing:.02em;
+           color:var(--dim);margin-right:6px}
+  .stamp:not([data-ready]){visibility:hidden}
   @media (max-width:820px){
-    .deploy{position:static;text-align:left;margin:0 0 10px}
-    .deploy .row{white-space:normal}
+    .rail{position:static;margin:0 0 16px auto;gap:4px;width:max-content}
+  }
+  /* Phone metrics mirror csnti.net as well, so the slider keeps the same seat
+     when the layout narrows: same side padding, same control sizes, and a row
+     as tall as the homepage's heading row so the knob centres on the same
+     line. */
+  @media (max-width:600px){
+    body{padding:16px 14px 28px}
+    .rail{width:auto;margin-left:0;align-items:flex-end}
+    .theme{height:34px;gap:6px;font-size:8px}
+    .theme input[type="range"]{width:96px}
+  }
+  @media (max-width:420px){
+    body{padding:12px}
+    .theme{height:28px}
+  }
+  @media (max-width:360px){
+    .theme{gap:5px;font-size:7.5px}
+    .theme input[type="range"]{width:72px}
+  }
+  @media (max-width:300px){
+    .theme{gap:4px;font-size:7px}
+    .theme input[type="range"]{width:60px}
   }
   h1{font-size:clamp(22px,3vw,34px);margin:0 0 6px;letter-spacing:-.02em}
   h1 em{font-style:italic;color:var(--accent);font-weight:500}
   .sub{color:var(--muted);margin:0}
   .note{margin-top:16px;margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
-        background:#101820;color:#b8c4d0;font-size:13px}
-  .note b{color:#e6edf3}
+        background:var(--inset);color:var(--soft);font-size:13px}
+  .note b{color:var(--text)}
   .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
   .chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
         padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;
         display:inline-flex;align-items:center;gap:7px;transition:.15s}
-  .chip:hover{border-color:#3a4a5e;background:var(--panel2)}
-  .chip[aria-pressed="true"]{background:var(--accent);color:#05221e;border-color:var(--accent);font-weight:600}
+  .chip:hover{border-color:var(--line-hi);background:var(--panel2)}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
   .chip .n{opacity:.75;font-variant-numeric:tabular-nums}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
@@ -49,12 +157,12 @@
   #q:focus{border-color:var(--accent)}
   h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
          margin:26px 0 10px;display:flex;align-items:center;gap:8px}
-  h2.sec .n{color:#5d6b7a;font-weight:400}
+  h2.sec .n{color:var(--dim);font-weight:400}
   .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   figure.card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
               cursor:zoom-in;position:relative;transition:.18s;display:flex;flex-direction:column}
-  figure.card:hover{transform:translateY(-2px);border-color:#3a4a5e;box-shadow:0 10px 26px -12px #000}
-  .thumbWrap{position:relative;aspect-ratio:4/3;background:#0a0e13;overflow:hidden}
+  figure.card:hover{transform:translateY(-2px);border-color:var(--line-hi);box-shadow:0 10px 26px -12px var(--shadow)}
+  .thumbWrap{position:relative;aspect-ratio:4/3;background:var(--thumb);overflow:hidden}
   .thumbWrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   figure.card:hover .thumbWrap img{transform:scale(1.045)}
   .badge{position:absolute;top:9px;left:9px;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;
@@ -72,22 +180,22 @@
   .meta .c{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .empty{color:var(--muted);margin:26px 0}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
-  footer summary{cursor:pointer;color:#c9d4df}
+  footer summary{cursor:pointer;color:var(--soft)}
   footer ol{padding-left:18px} footer li{margin:6px 0}
   footer a,.lb a{color:var(--accent);text-decoration:none} footer a:hover{text-decoration:underline}
-  .lb{position:fixed;inset:0;background:#05080bf2;display:none;z-index:50;
+  .lb{position:fixed;inset:0;background:#05080bfa;display:none;z-index:50;
       grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
   .lb.on{display:grid}
   .lb .stage{position:relative;display:flex;align-items:center;justify-content:center;padding:24px;min-width:0}
-  .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px -20px #000}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px -20px var(--shadow)}
   .lb .side{background:var(--panel);border-left:1px solid var(--line);padding:22px;overflow:auto}
   .lb h2{margin:0 0 4px;font-size:17px;line-height:1.3}
-  .lb .cap{color:#c2cedb;font-size:13.5px;margin:10px 0 14px;white-space:pre-wrap}
+  .lb .cap{color:var(--soft);font-size:13.5px;margin:10px 0 14px;white-space:pre-wrap}
   .lb .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
   .lb .row span:first-child{color:var(--muted)} .lb .row span:last-child{text-align:right}
   .lb .favbtn{margin:4px 0 10px;appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
               border-radius:9px;padding:9px 12px;font:inherit;font-size:13.5px;cursor:pointer;width:100%}
-  .lb .favbtn.on{background:#ff5d7a1a;border-color:#ff5d7a66;color:#ffb3c1}
+  .lb .favbtn.on{background:var(--fav-bg);border-color:var(--fav-line);color:var(--fav-text)}
   .lbBtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
          border:1px solid #ffffff22;background:#0b0f14b3;color:#fff;font-size:22px;cursor:pointer;
          display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
@@ -107,9 +215,13 @@
 </head>
 <body>
 <header>
-  <div id="deploy" class="deploy">
-    <span class="row"><b>Deployed</b><time id="deploy-time" datetime="{{DEPLOY_ISO}}">{{DEPLOY_HUMAN}}</time></span>
-    <span class="row"><b>cat-gallery main</b><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></span>
+  <div class="rail">
+    <div class="theme">
+      <span>Night</span>
+      <input id="theme-shift" type="range" min="0" max="100" step="1" value="0"
+             aria-label="Blend the palette from Night to Solarized Light">
+      <span>Solarized</span>
+    </div>
   </div>
   <h1>Cat <em>Felis catus</em> — photo gallery</h1>
   <p class="sub"><span id="total">0</span> photographs · <span id="nsrc">0</span> sources ·
@@ -150,6 +262,9 @@
   <p>Captions and licences belong to their photographers. Source favorites are from
      Flickr / iNaturalist at harvest time. Favorites are per-browser until a shared backend is enabled.
      · <a href="https://csnti.net/" rel="noopener">More projects on csnti.net&nbsp;↗</a></p>
+  <!-- Where this page's content came from, as a credit at the foot of the page:
+       bottom-left, in the same 11px tabular figures as the build stamp. -->
+  <p class="stamp" id="stamp"><b>cat-gallery main</b><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -351,20 +466,18 @@ DATA.forEach(d => {
 
 chips(); render();
 
-/* Deploy stamp.
-   Preferred path: the csnti.net buildspec substitutes these placeholders
-   while copying docs/ into dist/ and marks the element data-ready, so the
-   times are baked into the HTML at build time:
-     DEPLOY_*  - when this deployment's gallery was built
-     GALLERY_* - last update to cat-gallery main
-   On cat-gallery's own Pages build nothing is substituted, so the JS fills
-   the gaps: Last-Modified for the deploy time, and the public GitHub API for
-   the commit date. Anything unresolvable leaves the stamp hidden.
-   Both are shown in US format on Pacific time (America/Los_Angeles, so PST
-   in winter and PDT during daylight saving). */
+/* Repo stamp.
+   Preferred path: the csnti.net buildspec substitutes the GALLERY_ISO and
+   GALLERY_HUMAN placeholders while copying docs/ into dist/ and marks the
+   element data-ready, so the time is baked into the HTML at build time. On
+   cat-gallery's own Pages build nothing is substituted, so the JS asks the
+   public GitHub API for the last commit on main. Anything unresolvable leaves
+   the stamp hidden. It is the credit at the foot of the page, shown in US
+   format on Pacific time (America/Los_Angeles, so PST in winter and PDT in
+   summer). */
 (async () => {
-  const box = $('#deploy');
-  if (!box) return;
+  const stamp = $('#stamp');
+  if (!stamp) return;
   const ISO = /^\d{4}-\d{2}-\d{2}T/;
   const set = (el, date, note) => {
     if (!el || isNaN(date)) return false;
@@ -379,22 +492,147 @@ chips(); render();
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(j => ({date: new Date(j.commit.committer.date), sha: j.sha.slice(0,7)}));
 
-  const jobs = [];
-  const dep = $('#deploy-time');
-  if (dep && !ISO.test(dep.dateTime)) {
-    jobs.push(fetch(location.href, {method:'HEAD', cache:'no-store'})
-      .then(r => r.headers.get('last-modified'))
-      .then(lm => lm && set(dep, new Date(lm), 'Built ' + new Date(lm).toISOString() + ' (page Last-Modified)'))
-      .catch(() => {}));
-  }
   const gal = $('#gallery-time');
   if (gal && !ISO.test(gal.dateTime)) {
-    jobs.push(api('csnti/cat-gallery')
+    await api('csnti/cat-gallery')
       .then(x => set(gal, x.date, 'cat-gallery main at ' + x.sha))
-      .catch(() => {}));
+      .catch(() => {});
   }
-  await Promise.allSettled(jobs);
-  if ([dep, gal].some(el => el && ISO.test(el.dateTime))) box.dataset.ready = '';
+  if (gal && ISO.test(gal.dateTime)) stamp.dataset.ready = '';
+})();
+</script>
+
+<script>
+/* Palette slider — the same control, timing and CSS features as csnti.net.
+   --shift (0..1) is read by every colour token in the style block, so moving
+   the knob cross-fades the whole palette. A click without a drag eases the
+   knob to the opposite end over 3.7 seconds; a drag cancels that and stops
+   wherever the user lets go. The value lives in localStorage under the key the
+   homepage uses, so a theme chosen on either page follows the visitor. */
+(() => {
+  const input = document.querySelector('#theme-shift');
+  if (!input) return;
+  const root = document.documentElement;
+  const SHIFT_KEY = 'csnti-shift';
+
+  /* One write per gesture rather than one per animation frame. */
+  const save = v => {
+    try { localStorage.setItem(SHIFT_KEY, String(Math.round(v))); } catch (e) {}
+  };
+
+  /* The browser's own chrome should follow the page: a fixed dark theme-color
+     around a cream Solarized page looks like a mistake on a phone. */
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let chrome = '';
+  const syncChrome = () => {
+    if (!meta) return;
+    const c = getComputedStyle(document.body).backgroundColor;
+    if (c && c !== chrome) meta.setAttribute('content', chrome = c);
+  };
+
+  const TRAVEL = 3700;                     // ms for one click to cross over
+  let raf = 0, pressed = false, moved = false, fromX = 0, fromValue = 0;
+  let heading = 0, turning = false, gliding = false;
+
+  const paint = v => {
+    const t = v / 100;
+    root.style.setProperty('--shift', t);
+    root.style.colorScheme = t > .5 ? 'light' : 'dark';
+    syncChrome();
+  };
+  const stop = () => {
+    gliding = false;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+
+  /* easeInOutQuad: unhurried at both ends, quickest through the middle */
+  const ease = p => p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+
+  const glide = target => {
+    stop();
+    heading = target;
+    save(target);                          // the chosen end, even mid-sweep
+    gliding = true;
+    const from = +input.value;
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / TRAVEL);
+      const v = from + (target - from) * ease(p);
+      input.value = v;
+      paint(v);
+      if (p < 1) {
+        raf = requestAnimationFrame(step);
+      } else {
+        raf = 0; gliding = false;
+      }
+    };
+    raf = requestAnimationFrame(step);
+  };
+
+  input.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    turning = !!raf;                      // a click during a glide turns it round
+    stop();
+    pressed = true; moved = false;
+    fromX = e.clientX; fromValue = +input.value;
+  });
+
+  /* A click on the track moves the thumb for you: Firefox does it when the
+     button is released, Chromium while it is held. Either way that value is not
+     the user's, it is the click the glide is about to replace, so ignore it
+     rather than letting it jump the palette and cancel the glide. Once the
+     pointer has travelled the value is the user's, drag included. */
+  input.addEventListener('input', () => {
+    if (pressed && !moved) return;
+    if (gliding && !pressed) return;
+    stop();
+    paint(+input.value);
+    save(+input.value);                    // a drag keeps its last value
+  });
+
+  addEventListener('pointermove', e => {
+    if (!pressed || moved) return;
+    if (Math.abs(e.clientX - fromX) > 5) { moved = true; paint(+input.value); }
+  });
+
+  addEventListener('pointerup', () => {
+    if (!pressed) return;
+    const dragged = moved;
+    pressed = false;
+    if (dragged) return;                   // the drag chose where it stops
+    input.value = fromValue;               // undo the track-click jump
+    paint(fromValue);
+    glide(turning ? (heading > 50 ? 0 : 100) : (fromValue < 50 ? 100 : 0));
+  });
+
+  addEventListener('pointercancel', () => {
+    if (!pressed) return;
+    pressed = false;
+    if (!moved) { input.value = fromValue; paint(fromValue); }
+  });
+
+  /* arrow keys, Home and End cancel a glide and take over from there */
+  input.addEventListener('keydown', stop);
+
+  /* Start where the visitor left off on either page. */
+  const saved = () => {
+    let v = 0;
+    try { v = +localStorage.getItem(SHIFT_KEY); } catch (e) {}
+    return Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : 0;
+  };
+  input.value = saved();
+  paint(+input.value);
+
+  /* Back and Forward can restore this page from the browser's own cache, DOM
+     and all: the palette on screen would then be the one from when the page was
+     left, not the one saved since on another page. When that happens, take the
+     saved value again. */
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    stop();
+    input.value = saved();
+    paint(+input.value);
+  });
 })();
 </script>
 </body>
