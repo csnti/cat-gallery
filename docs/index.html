@@ -95,7 +95,7 @@
      heading line. */
   .theme{display:flex;align-items:center;gap:9px;height:40px;align-self:flex-end;
          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+         font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
          color:var(--muted);white-space:nowrap}
   /* the homepage lets its range input size as content-box, so match it: the
      track then has the same width in every engine, not just Firefox */
@@ -106,7 +106,7 @@
      until its date is known. */
   .stamp{margin:14px 0 0;font-size:11px;line-height:1.55;color:var(--muted);
          font-variant-numeric:tabular-nums}
-  .stamp b{font-size:10px;font-weight:600;letter-spacing:.02em;
+  .stamp b{font-size:10px;letter-spacing:.02em;
            color:var(--dim);margin-right:6px}
   .stamp:not([data-ready]){visibility:hidden}
   @media (max-width:820px){
@@ -135,7 +135,11 @@
     .theme input[type="range"]{width:60px}
   }
   h1{font-size:clamp(22px,3vw,34px);margin:0 0 6px;letter-spacing:-.02em}
-  h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  /* Nothing on this page is bold: the heading, the section labels and the
+     small <b> runs carry their emphasis in size, colour and spacing, the
+     same rule the homepage follows. */
+  h1, h2, b, strong{font-weight:400}
+  h1 em{font-style:italic;color:var(--accent)}
   .sub{color:var(--muted);margin:0}
   .note{margin-top:16px;margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
         background:var(--inset);color:var(--soft);font-size:13px}
@@ -145,13 +149,13 @@
         padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;
         display:inline-flex;align-items:center;gap:7px;transition:.15s}
   .chip:hover{border-color:var(--line-hi);background:var(--panel2)}
-  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   .chip .n{opacity:.75;font-variant-numeric:tabular-nums}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
   .seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;
               padding:7px 14px;cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--text);font-weight:600}
+  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--text)}
   #q{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
      padding:7px 14px;font:inherit;font-size:13.5px;min-width:200px;outline:none}
   #q:focus{border-color:var(--accent)}
@@ -165,10 +169,10 @@
   .thumbWrap{position:relative;aspect-ratio:4/3;background:var(--thumb);overflow:hidden}
   .thumbWrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   figure.card:hover .thumbWrap img{transform:scale(1.045)}
-  .badge{position:absolute;top:9px;left:9px;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;
+  .badge{position:absolute;top:9px;left:9px;font-size:11.5px;padding:4px 8px;border-radius:6px;
          background:#0b0f14cc;backdrop-filter:blur(4px);border:1px solid #ffffff1f;display:flex;align-items:center;
          gap:6px;color:#dfe8f1}
-  .flag{position:absolute;top:9px;right:52px;font-size:11px;font-weight:600;padding:4px 7px;border-radius:6px;
+  .flag{position:absolute;top:9px;right:52px;font-size:11px;padding:4px 7px;border-radius:6px;
         background:#f0883e26;border:1px solid #f0883e66;color:#ffcf9e}
   .heart{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:9px;border:1px solid #ffffff1f;
          background:#0b0f14b3;color:#cfd9e3;font-size:17px;line-height:1;cursor:pointer;
@@ -176,7 +180,7 @@
   .heart:hover{background:#16202b;color:#fff}
   .heart.on{color:#ff5d7a;border-color:#ff5d7a55;background:#ff5d7a1a}
   .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
-  .meta .t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta .t{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meta .c{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .empty{color:var(--muted);margin:26px 0}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
