@@ -98,6 +98,13 @@
     }
   }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
+  /* The browser's own scrollbar is painted from color-scheme, and this page
+     switches that at 50%, so the track was a white band down the side of the
+     cream Solarized page and a grey one in Night. Tint the track with the page
+     colour and give the thumb a quiet version of the text ink so the strip
+     reads as part of the page, the way csnti.net's react-to-do does. This
+     colours the scrollbar only: nothing else inherits it and no width moves. */
+  html{scrollbar-color:color-mix(in srgb,var(--text) 30%,var(--bg)) var(--bg)}
   body{background:radial-gradient(1200px 600px at 20% -10%,var(--glow) 0%,var(--bg) 55%) no-repeat,var(--bg);
        color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
        /* Grayscale antialiasing with stem darkening off. csnti.net asks for the
