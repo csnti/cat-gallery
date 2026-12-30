@@ -133,7 +133,36 @@
          color:var(--muted);white-space:nowrap}
   /* the homepage lets its range input size as content-box, so match it: the
      track then has the same width in every engine, not just Firefox */
-  .theme input[type="range"]{width:132px;margin:0;box-sizing:content-box;accent-color:var(--accent);cursor:pointer}
+  /* The bar is drawn from this page's palette instead of the browser's. The
+     native range groove is coloured by color-scheme, and this page switches
+     color-scheme at 50% (paint() below), so the unfilled half used to snap from
+     its dark groove to a white one as the knob crossed the middle. Here the
+     groove is --line-hi and the filled half is --accent: both are color-mixes of
+     --shift, so the whole bar cross-fades with the palette and no scheme can
+     repaint it. The fill stop is the thumb's centre (7px in from each end). */
+  .theme input[type="range"]{
+    width:132px;margin:0;box-sizing:content-box;cursor:pointer;
+    -webkit-appearance:none;appearance:none;height:16px;background:transparent;
+  }
+  .theme input[type="range"]::-webkit-slider-runnable-track{
+    height:4px;border-radius:2px;
+    background:linear-gradient(to right,
+      var(--accent) calc(7px + (100% - 14px) * var(--shift)),
+      var(--line-hi) calc(7px + (100% - 14px) * var(--shift)));
+  }
+  .theme input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;margin-top:-5px;
+    border-radius:50%;background:var(--accent);border:0;
+  }
+  .theme input[type="range"]::-moz-range-track{
+    height:4px;border-radius:2px;background:var(--line-hi);
+  }
+  .theme input[type="range"]::-moz-range-progress{
+    height:4px;border-radius:2px;background:var(--accent);
+  }
+  .theme input[type="range"]::-moz-range-thumb{
+    width:14px;height:14px;border:0;border-radius:50%;background:var(--accent);
+  }
   .theme input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   /* The repo stamp is a credit at the foot of the page: bottom-left, set in
      exactly the link home's own type above it — Garamond, `large`, 400 weight,
