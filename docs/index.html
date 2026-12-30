@@ -155,7 +155,7 @@
          font-family:Garamond,Georgia,serif;font-size:large;font-weight:400;
          line-height:normal;color:var(--stamp-time);
          font-variant-numeric:tabular-nums}
-  /* "cat-gallery main" is the same size as the time it labels — it was 10px
+  /* "cat-gallery" is the same size as the time it labels — it was 10px
      against the 11px time — and it keeps only the dimmer tone that separates
      the label from the value. */
   .stamp b{font-size:inherit;font-weight:400;letter-spacing:normal;
@@ -345,7 +345,7 @@
   <p class="home"><a href="https://csnti.net/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>https://csnti.net</span></a></p>
   <!-- Where this page's content came from, as a credit at the foot of the page:
        bottom-left, in the link home's own serif and tabular figures. -->
-  <p class="stamp" id="stamp"><b>cat-gallery main</b><wbr><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></p>
+  <p class="stamp" id="stamp"><b>cat-gallery</b><wbr><time id="gallery-time" datetime="{{GALLERY_ISO}}">{{GALLERY_HUMAN}}</time></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -576,7 +576,7 @@ chips(); render();
   const gal = $('#gallery-time');
   if (gal && !ISO.test(gal.dateTime)) {
     await api('csnti/cat-gallery')
-      .then(x => set(gal, x.date, 'cat-gallery main at ' + x.sha))
+      .then(x => set(gal, x.date, 'cat-gallery at ' + x.sha))
       .catch(() => {});
   }
   if (gal && ISO.test(gal.dateTime)) stamp.dataset.ready = '';
